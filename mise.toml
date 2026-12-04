@@ -1,5 +1,5 @@
 [tools]
-mr-boxington = "2"
+mr-boxington = { version = "2", minimum_release_age = "0s" }
 
 [tasks.check]
 depends = ["fmt", "clippy", "test"]

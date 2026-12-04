@@ -5,7 +5,7 @@
 set -uo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-cargo build --quiet --manifest-path "$ROOT/crates/lane/Cargo.toml" || exit 1
+mbx build --quiet --manifest-path "$ROOT/crates/lane/Cargo.toml" || exit 1
 TARGET=$(cargo metadata --no-deps --format-version 1 --manifest-path "$ROOT/crates/lane/Cargo.toml" \
   | python3 -c 'import json,sys; print(json.load(sys.stdin)["target_directory"])')
 LANE="$TARGET/debug/lane"

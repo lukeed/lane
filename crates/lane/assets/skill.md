@@ -20,6 +20,8 @@ lane push              # push the lane for a pull request
 
 `lane new` prints the worktree path. Work there, not in the parent checkout.
 
+`lane enter` changes the directory of the current shell only, so it has no effect on later tool calls or new shells. When running commands non-interactively (agents, scripts, one-shot shells), pass the lane's worktree path as the working directory of each command instead of relying on `lane enter`.
+
 `lane merge` rebases, audits memory, updates local trunk, and removes the lane. Commit or stash tracked changes first.
 
 The push workflow is for protected trunks. After the pull request merges, run `lane prune`. Use `lane ls --json` for machine-readable lane state.
